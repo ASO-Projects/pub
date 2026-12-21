@@ -1,0 +1,81 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Замечания СОУ002</title><style>
+:root{--ink:#1a2b4a;--mut:#6b7a99;--line:#dde3ed;--bg:#eef1f6;--card:#fff;
+--todo:#c0392b;--todo-bg:#fdf0ee;--work:#c17a00;--work-bg:#fff6e0;--done:#2d7a3a;--done-bg:#e3f3e6;
+--wait:#2f6fb0;--wait-bg:#e8f0fa;
+--x:#6d3fc0;--x-bg:#f1ebfb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 'Segoe UI',Helvetica,Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+h1{margin:0;font-size:26px;letter-spacing:.2px}
+.sub{color:#b8c3da;font-size:13px;margin-top:4px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stat{background:rgba(255,255,255,.08);border-radius:10px;padding:8px 14px;min-width:96px}
+.stat b{display:block;font-size:24px;line-height:1.1}
+.stat span{font-size:12px;color:#c9d2e6}
+.stat.todo b{color:#ff9d90}.stat.work b{color:#ffc94d}.stat.done b{color:#7fd88f}.stat.wait b{color:#8cc0ff}.stat.x b{color:#c6a8ff}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.12);margin-top:14px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line)}
+.fl{display:flex;flex-wrap:wrap;gap:6px;margin:3px 0}
+.fl button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:16px;padding:5px 12px;
+font:inherit;font-size:13px;cursor:pointer}
+.fl button:hover{border-color:var(--mut)}
+.fl button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{padding:14px 0 40px}
+.card{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--todo);
+border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(26,43,74,.05)}
+.card.todo{background:#fff;border-left-color:var(--todo)}
+.card.work{background:var(--work-bg);border-left-color:var(--work)}
+.card.done{background:var(--done-bg);border-left-color:var(--done);border-color:#b9dfc0}
+.card.wait{background:var(--wait-bg);border-left-color:var(--wait)}
+.card.x{box-shadow:inset 0 0 0 2px var(--x)}
+.num{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;
+font-size:18px;display:flex;align-items:center;justify-content:center}
+.card.done .num{background:var(--done)}
+.body{flex:1;min-width:0}
+.top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{font-size:12px;font-weight:700;border-radius:10px;padding:2px 10px;color:#fff;background:var(--todo)}
+.work .pill{background:var(--work)}.done .pill{background:var(--done)}.wait .pill{background:var(--wait)}
+.extra{font-size:12px;font-weight:700;border-radius:10px;padding:2px 10px;color:var(--x);background:var(--x-bg);
+border:1px solid var(--x)}
+.txt{margin:8px 0 6px;font-size:16px;font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mut)}
+.chip{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--ink)}
+.resp{margin-left:4px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.cap{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin-bottom:4px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.ph img{display:block;width:96px;height:96px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.ph:hover img{outline:2px solid var(--ink)}
+.slot,.nophoto{width:96px;height:96px;border:2px dashed #b9c2d4;border-radius:8px;display:flex;align-items:center;
+justify-content:center;text-align:center;font-size:11px;color:var(--mut);padding:6px}
+.nophoto{border-style:solid;border-color:var(--line);background:#fff}
+.done .slot{border-color:var(--done)}
+.empty{color:var(--mut);text-align:center;padding:30px}
+#lb{position:fixed;inset:0;background:rgba(10,16,30,.92);display:none;align-items:center;justify-content:center;
+flex-direction:column;z-index:20;padding:16px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:85vh;border-radius:6px}
+#lb div{color:#fff;margin-top:10px;font-size:14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:0 16px 30px}
+@media (max-width:600px){h1{font-size:21px}.card{padding:12px;gap:10px}.num{width:36px;height:36px;font-size:15px}
+.filters{position:static}.ph img,.slot,.nophoto{width:84px;height:84px}}
+</style></head><body><header><div class="wrap"><h1>Реестр замечаний</h1><div class="sub">СОУ002 · ГБОУ гимназия № 61 Выборгского района · охранно-тревожная сигнализация · обновлено 21.12.2026</div><div class="stats"><div class="stat"><b>10</b><span>всего</span></div><div class="stat todo"><b>10</b><span>не приступали</span></div><div class="stat work"><b>0</b><span>в работе</span></div><div class="stat wait"><b>0</b><span>ожидание заказчика</span></div><div class="stat done"><b>0</b><span>готово</span></div><div class="stat x"><b>0</b><span>сверх проекта</span></div></div><div class="bar"><i style="width:100.00%;background:var(--todo)"></i></div></div></header><div class="filters"><div class="wrap"><div class="fl" data-k="s"><button class="on" data-v="all">Все статусы</button><button data-v="todo">Не приступали</button><button data-v="work">В работе</button><button data-v="wait">Ожидание заказчика</button><button data-v="done">Готово</button><button data-v="x">Сверх проекта</button></div><div class="fl" data-k="b"><button class="on" data-v="all">Все места</button><button data-v="Вся школа">Вся школа</button><button data-v="Кабинет фольклора">Кабинет фольклора</button><button data-v="Спортзал">Спортзал</button></div></div></div><main class="wrap"><article class="card todo" data-st="todo" data-b="Вся школа" data-x="0"><div class="num">1</div><div class="body"><div class="top"><span class="pill">Не приступали</span></div><p class="txt">Обрезать излишки пены, затем зашпаклевать в цвет</p><div class="meta"><span class="chip">Вся школа</span></div><div class="photos"><div class="col"><div class="cap">До</div><div class="row"><div class=nophoto>без фото</div></div></div><div class="col"><div class="cap">После</div><div class="row"><div class=slot>фото появится<br>после исправления</div></div></div></div></div></article><article class="card todo" data-st="todo" data-b="Вся школа" data-x="0"><div class="num">2</div><div class="body"><div class="top"><span class="pill">Не приступали</span></div><p class="txt">Перешпаклевать места, где шпаклёвка не в цвет (голубая на бежевых стенах), выровнять шпаклёвку до ровной поверхности; зашпаклевать места, где не сделано</p><div class="meta"><span class="chip">Вся школа</span></div><div class="photos"><div class="col"><div class="cap">До</div><div class="row"><div class=nophoto>без фото</div></div></div><div class="col"><div class="cap">После</div><div class="row"><div class=slot>фото появится<br>после исправления</div></div></div></div></div></article><article class="card todo" data-st="todo" data-b="Вся школа" data-x="0"><div class="num">3</div><div class="body"><div class="top"><span class="pill">Не приступали</span></div><p class="txt">Исправить крышки кабель-канала, чтобы не было явных зазоров; исправить места, где отрезки кабель-канала идут криво</p><div class="meta"><span class="chip">Вся школа</span></div><div class="photos"><div class="col"><div class="cap">До</div><div class="row"><div class=nophoto>без фото</div></div></div><div class="col"><div class="cap">После</div><div class="row"><div class=slot>фото появится<br>после исправления</div></div></div></div></div></article><article class="card todo" data-st="todo" data-b="Вся школа" data-x="0"><div class="num">4</div><div class="body"><div class="top"><span class="pill">Не приступали</span></div><p class="txt">Запенить места, где пропущено</p><div class="meta"><span class="chip">Вся школа</span></div><div class="photos"><div class="col"><div class="cap">До</div><div class="row"><div class=nophoto>без фото</div></div></div><div class="col"><div class="cap">После</div><div class="row"><div class=slot>фото появится<br>после исправления</div></div></div></div></div></article><article class="card todo" data-st="todo" data-b="Вся школа" data-x="0"><div class="num">5</div><div class="body"><div class="top"><span class="pill">Не приступали</span></div><p class="txt">Установить отсутствующие участки кабель-канала</p><div class="meta"><span class="chip">Вся школа</span></div><div class="photos"><div class="col"><div class="cap">До</div><div class="row"><div class=nophoto>без фото</div></div></div><div class="col"><div class="cap">После</div><div class="row"><div class=slot>фото появится<br>после исправления</div></div></div></div></div></article><article class="card todo" data-st="todo" data-b="Вся школа" data-x="0"><div class="num">6</div><div class="body"><div class="top"><span class="pill">Не приступали</span></div><p class="txt">Зашпаклевать в цвет все сколы</p><div class="meta"><span class="chip">Вся школа</span></div><div class="photos"><div class="col"><div class="cap">До</div><div class="row"><div class=nophoto>без фото</div></div></div><div class="col"><div class="cap">После</div><div class="row"><div class=slot>фото появится<br>после исправления</div></div></div></div></div></article><article class="card todo" data-st="todo" data-b="Кабинет фольклора" data-x="0"><div class="num">7</div><div class="body"><div class="top"><span class="pill">Не приступали</span></div><p class="txt">Кабинет фольклора: все саморезы одного вида; торцевые заглушки кабель-канала поставить ровно, не под углом</p><div class="meta"><span class="chip">Кабинет фольклора</span></div><div class="photos"><div class="col"><div class="cap">До</div><div class="row"><div class=nophoto>без фото</div></div></div><div class="col"><div class="cap">После</div><div class="row"><div class=slot>фото появится<br>после исправления</div></div></div></div></div></article><article class="card todo" data-st="todo" data-b="Вся школа" data-x="0"><div class="num">8</div><div class="body"><div class="top"><span class="pill">Не приступали</span></div><p class="txt">Убрать стяжки с датчиков разбития стекла, закрепить крышку корректно</p><div class="meta"><span class="chip">Вся школа</span></div><div class="photos"><div class="col"><div class="cap">До</div><div class="row"><div class=nophoto>без фото</div></div></div><div class="col"><div class="cap">После</div><div class="row"><div class=slot>фото появится<br>после исправления</div></div></div></div></div></article><article class="card todo" data-st="todo" data-b="Спортзал" data-x="0"><div class="num">9</div><div class="body"><div class="top"><span class="pill">Не приступали</span></div><p class="txt">Развернуть датчики разбития стекла микрофоном к окну</p><div class="meta"><span class="chip">Спортзал</span></div><div class="photos"><div class="col"><div class="cap">До</div><div class="row"><div class=nophoto>без фото</div></div></div><div class="col"><div class="cap">После</div><div class="row"><div class=slot>фото появится<br>после исправления</div></div></div></div></div></article><article class="card todo" data-st="todo" data-b="Вся школа" data-x="0"><div class="num">10</div><div class="body"><div class="top"><span class="pill">Не приступали</span></div><p class="txt">Проверить, что уровень сигнала у каждого прибора не ниже 96 %</p><div class="meta"><span class="chip">Вся школа</span></div><div class="photos"><div class="col"><div class="cap">До</div><div class="row"><div class=nophoto>без фото</div></div></div><div class="col"><div class="cap">После</div><div class="row"><div class=slot>фото появится<br>после исправления</div></div></div></div></div></article><div class="empty" id="empty" hidden>Нет замечаний по выбранному фильтру</div></main><footer>Фото «до» — при выявлении замечания, «после» — после исправления. Нажмите на фото, чтобы увеличить.</footer><div id="lb"><img alt=""><div></div></div><script>
+(function(){
+var f={s:'all',b:'all'};
+function apply(){var n=0;document.querySelectorAll('.card').forEach(function(c){
+var okS=f.s==='all'||(f.s==='x'?c.dataset.x==='1':c.dataset.st===f.s);
+var okB=f.b==='all'||c.dataset.b===f.b;var show=okS&&okB;c.style.display=show?'':'none';if(show)n++;});
+document.getElementById('empty').hidden=n>0;}
+document.querySelectorAll('.fl').forEach(function(g){g.addEventListener('click',function(e){
+var b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+b.classList.add('on');f[g.dataset.k]=b.dataset.v;apply();});});
+var lb=document.getElementById('lb'),li=lb.querySelector('img'),lc=lb.querySelector('div');
+document.addEventListener('click',function(e){var a=e.target.closest('a.ph');if(!a)return;e.preventDefault();
+li.src=a.getAttribute('href');lc.textContent=a.dataset.cap||'';lb.classList.add('on');});
+lb.addEventListener('click',function(){lb.classList.remove('on');li.src='';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classList.remove('on');li.src='';}});
+})();
+</script></body></html>
